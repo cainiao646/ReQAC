@@ -93,7 +93,7 @@ def check_coverage(root):
     for policy, mean in (("prefix", 8.922), ("full_prefix", 0.182)):
         assert deadlines[policy]["admissions"] == 3784
         assert round(deadlines[policy]["mean_ticks"], 3) == mean
-    print("Table II: 3,784 admissions. Prefix 8.922 ticks, certified prefix 0.182.", flush=True)
+    print("Archived JSON prefix projection (Supplement V-B): 3,784 admissions. Prefix 8.922 ticks, certified prefix 0.182.", flush=True)
 
     placement = exp / "r100-submission-audit"
     original = (placement / "placement.csv").read_bytes()
@@ -115,7 +115,7 @@ def check_edits(root):
     run(study, "radius_check.py")
     actual = read_json(study / "radius-results.json")
     assert actual["alter"] == expected["alter"]
-    print("Table III: neighborhood controls and eligible profile edits verified.", flush=True)
+    print("Table S6: neighborhood controls and eligible profile edits verified.", flush=True)
 
 
 def check_delivery(root):

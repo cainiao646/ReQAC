@@ -157,7 +157,7 @@ def remaining_tables(root, exp, routing):
         timing_cells.append([round(x["mean_ticks"],3), early, x["admissions"], x["before_first"], x["ready"]])
     assert timing_cells == [[0,None,3783,716,768],[10.922,None,3784,0,0],[.224,752,3784,704,752],
                             [8.922,None,3784,0,768],[.19,750,3784,702,768],[.182,752,3784,704,768]]
-    print("II", timing_cells)
+    print("Archived JSON timing projection (Supplement V-B)", timing_cells)
     edits = json.loads((exp / "r98-neighborhood/radius-results.json").read_text(encoding="utf-8"))["alter"]
     edits_cells = []
     for radius, cohort in product(("one","multi"), ("fresh","holdout")):
@@ -166,7 +166,7 @@ def remaining_tables(root, exp, routing):
         edits_cells.append([a["n"],a["control_kept"],b["control_kept"],a["u_kept"]])
     assert edits_cells == [[9179,2980,2978,2978],[2821,950,950,950],
                            [90300,23134,23462,23507],[29330,8295,8387,8400]]
-    print("III", edits_cells)
+    print("S6", edits_cells)
     trajectory = rows(root / "planning/experiments/r53-sensitivity/capacity-by-trace.csv")
     methods = ("uniform","common_if_possible","check_then_revert","1","2","protected")
     plan = []
@@ -248,7 +248,7 @@ def main():
     scale(exp, certificate)
     retention(selection, continuation)
     strata(exp, selection)
-    print("Tables I–V and S1–S5 verified.")
+    print("Tables I, IV, V, S1–S6 and the archived JSON timing projection verified.")
 
 
 if __name__ == "__main__":

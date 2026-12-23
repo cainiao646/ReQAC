@@ -1,0 +1,11 @@
+﻿cohort,deadline_ticks,method,conditions,decision_at_tick_zero,mean_decision_tick,admitted,eligible_retained,masks_different_from_exact,retained_sets_different_from_exact
+fresh,16,immediate_U,768,768,0.0,3783,481,1,1
+fresh,16,wait_until_deadline,768,0,10.921875,3784,482,0,0
+fresh,16,two_step_defer,768,750,0.236979,3784,482,0,0
+fresh,16,full_defer,768,752,0.223958,3784,482,0,0
+fresh,16,offline_exact,768,,,3784,482,0,0
+holdout,16,immediate_U,256,256,0.0,1314,184,0,0
+holdout,16,wait_until_deadline,256,0,10.953125,1314,184,0,0
+holdout,16,two_step_defer,256,246,0.453125,1314,184,0,0
+holdout,16,full_defer,256,247,0.410156,1314,184,0,0
+holdout,16,offline_exact,256,,,1314,184,0,0

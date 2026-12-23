@@ -1,0 +1,4 @@
+﻿candidates,facts,history,queue_us,scan_us,two_us,horn_us,z3_us,fastest_alternative,queue_fastest_seeds,total_seeds,reduction_vs_fastest_alternative_pct,reduction_vs_explicit_horn_pct
+4,7,1,22.2,48.45,48.65,1766.05,38022.9,scan,9,10,54.18,98.74
+8,7,1,137.65,899.2,742.35,3835.8,46958.9,two,10,10,81.46,96.41
+16,7,1,1274.7,12640.85,13914.4,7057.05,,horn,10,10,81.94,81.94

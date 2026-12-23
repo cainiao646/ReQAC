@@ -1,0 +1,104 @@
+{
+  "table": {
+    "sC1": 238,
+    "sC2": 253,
+    "sE1": 0,
+    "sE2": 168,
+    "pC1": 97,
+    "pC2": 137,
+    "pE1": 0,
+    "pE2": 0
+  },
+  "summary": {
+    "sqlite": {
+      "cert": {
+        "admitted": 1314,
+        "before_first": 238,
+        "by_close": 253,
+        "certified": 247,
+        "install_median_ms": 13.1723,
+        "install_p95_ms": 56.2504,
+        "decision_median_ms": 0.0226,
+        "decision_p95_ms": 0.0515,
+        "ready_median_ms": 13.5584,
+        "ready_p95_ms": 89.4831
+      },
+      "eighth": {
+        "admitted": 1314,
+        "before_first": 0,
+        "by_close": 168,
+        "certified": 0,
+        "install_median_ms": 14.2617,
+        "install_p95_ms": 60.9036,
+        "decision_median_ms": 200.1436,
+        "decision_p95_ms": 300.1175,
+        "ready_median_ms": 231.5027,
+        "ready_p95_ms": 312.5257
+      },
+      "before_first_gain_pp": [
+        92.96875,
+        88.671875,
+        96.484375
+      ],
+      "before_first_discordant": [
+        238,
+        0
+      ],
+      "by_close_gain_pp": [
+        33.203125,
+        27.34375,
+        39.0625
+      ],
+      "by_close_discordant": [
+        85,
+        0
+      ],
+      "digest": "0773d6df73de7095084f7c152e59e611f3e486e240a7c9ad409ac45f8f31c6ea"
+    },
+    "py_evm": {
+      "cert": {
+        "admitted": 1314,
+        "before_first": 97,
+        "by_close": 137,
+        "certified": 247,
+        "install_median_ms": 167.0786,
+        "install_p95_ms": 753.3822,
+        "decision_median_ms": 0.0275,
+        "decision_p95_ms": 0.0989,
+        "ready_median_ms": 181.8235,
+        "ready_p95_ms": 776.6584
+      },
+      "eighth": {
+        "admitted": 1314,
+        "before_first": 0,
+        "by_close": 0,
+        "certified": 0,
+        "install_median_ms": 176.3664,
+        "install_p95_ms": 763.6316,
+        "decision_median_ms": 200.1539,
+        "decision_p95_ms": 300.1278,
+        "ready_median_ms": 384.4789,
+        "ready_p95_ms": 1010.0814
+      },
+      "before_first_gain_pp": [
+        37.890625,
+        30.078125,
+        46.09375
+      ],
+      "before_first_discordant": [
+        97,
+        0
+      ],
+      "by_close_gain_pp": [
+        53.515625,
+        46.875,
+        60.15625
+      ],
+      "by_close_discordant": [
+        137,
+        0
+      ],
+      "digest": "78498666389ac3cc9ceeff11e54090a1eec6e5e32aff78fe36d38039c7d9fbe4"
+    }
+  }
+}

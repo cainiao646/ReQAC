@@ -1,0 +1,21 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "os": "Ubuntu 22.04.5 LTS",
+  "kernel": "6.18.33.2-microsoft-standard-WSL2",
+  "python": "3.12.14",
+  "packages": {
+    "cryptography": "51.0.1",
+    "py-evm": "0.12.1b1",
+    "eth-tester": "0.13.0b1"
+  },
+  "bench_sha256": "465d5de7dfcd93ad6e13c8704b545ecab2b5fff6d58186a5072875144f609ff1",
+  "binary": "2a0ed7f6c837897c1a814ac3006310f6ebbfff49fc934d24f0aed747c204b91f",
+  "tick_ns": 20000000,
+  "warmups": 8,
+  "seed": 134,
+  "p95_ns": {
+    "sqlite": 22077670,
+    "py_evm": 152223077
+  },
+  "allowance_ns": 1000000
+}
