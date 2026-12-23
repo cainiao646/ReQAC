@@ -1,4 +1,4 @@
-"""Plot selected comparisons from the unpacked artifact with Python's standard library."""
+"""Render experimental plots from an unpacked ReQAC artifact."""
 
 import argparse
 import csv
@@ -13,6 +13,90 @@ from reproduce import run
 def rows(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
+
+
+def label(x, y, value, anchor="start"):
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}">{escape(str(value))}</text>'
+
+
+def qualification_figure(root, output):
+    """Reconstruct Fig. 7's qualification curves and traffic from both ledgers."""
+    archive = root / "native/fc"
+    reqac = json.loads((archive / "reqac-results.json").read_text(encoding="utf-8"))
+    fc = json.loads((archive / "fc-results.json").read_text(encoding="utf-8"))
+    summary = [json.loads(line) for line in run(archive, "verify_results.py").splitlines()]
+    by_mode = {}
+    methods = ("ReQAC", "FC", "FC with record binding")
+    colors = ("#1b527a", "#855333", "#267664")
+    dashes = ("none", "8 4", "2 4")
+    for mode, profile in (("warm", "offline_fully_warm"), ("cold", "offline_cold")):
+        native_times = [r["completed_ns"] for batch in reqac[mode] for r in batch["requests"] if r["eligible"]]
+        controls = {}
+        for entry in fc["runs"]:
+            if entry["profile"] == profile:
+                controls[entry["arm"]] = [r["activation_completion_ns"] for r in entry["queue"] if r["accepted"]]
+        by_mode[mode] = (native_times, controls["plain"], controls["bound"])
+    totals = {}
+    for row in summary:
+        mode = row["cache"]
+        method = row["method"]
+        eligible = by_mode[mode][methods.index(method)]
+        assert len(eligible) == row["eligibles"] == 88
+        assert sum(t <= 1_000_000_000 for t in eligible) == row["by_deadline"]
+        totals[mode, method] = sum(row["mean_traffic_kB"].values())
+
+    lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300">',
+             '<title>ReQAC local qualification from archived observations</title>',
+             '<rect width="1080" height="300" fill="white"/>',
+             '<g font-family="Arial,sans-serif" font-size="14" fill="black">']
+    for index, (name, color, pattern) in enumerate(zip(methods, colors, dashes, strict=True)):
+        left = 270 + index * 190
+        lines.extend([f'<path d="M {left},21 h 30" stroke="{color}" stroke-width="3" stroke-dasharray="{pattern}"/>',
+                      label(left + 38, 26, name)])
+    top, bottom, width = 64, 229, 275
+    for pane, mode in enumerate(("warm", "cold", "traffic")):
+        left = 52 + pane * 352
+        right = left + width
+        lines.append(label(left, 48, "Qualified requests" if mode != "traffic" else "kB per activation"))
+        maximum = 88 if mode != "traffic" else 400
+
+        def screen_y(value):
+            return bottom - (bottom - top) * value / maximum
+
+        for value in range(0, maximum + 1, maximum // 4):
+            y = screen_y(value)
+            lines.extend([f'<path d="M {left},{y:.2f} H {right}" stroke="#d8dcdf"/>',
+                          label(left - 8, round(y + 5, 2), value, "end")])
+        lines.append(f'<path d="M {left},{top} V {bottom} H {right}" fill="none" stroke="black"/>')
+        if mode == "traffic":
+            for index, (method, color) in enumerate(zip(methods, colors, strict=True)):
+                amount = totals["cold", method]
+                assert round(amount, 9) == round(totals["warm", method], 9)
+                x = left + 44 + index * 95
+                y = screen_y(amount)
+                lines.extend([f'<rect x="{x - 21}" y="{y:.2f}" width="42" height="{bottom - y:.2f}" fill="{color}"/>',
+                              label(x, round(y - 7, 2), f"{amount:.2f}", "middle"),
+                              label(x, 250, ("ReQAC", "FC", "Bound FC")[index], "middle")])
+        else:
+            for duration in (0, .25, .5, .75, 1):
+                x = left + duration * width
+                lines.append(label(x, 250, f"{duration:g}", "middle"))
+            for times, color, pattern in zip(by_mode[mode], colors, dashes, strict=True):
+                pieces = [f"M {left},{bottom}"]
+                count = 0
+                for t in sorted(times):
+                    if t > 1_000_000_000:
+                        break
+                    count += 1
+                    pieces.append(f"H {left + width*t/1_000_000_000:.2f} V {screen_y(count):.2f}")
+                pieces.append(f"H {right}")
+                lines.append(f'<path d="{" ".join(pieces)}" fill="none" stroke="{color}" '
+                             f'stroke-width="2.4" stroke-dasharray="{pattern}"/>')
+            lines.append(label(left + width / 2, 272, "Time since activation (s)", "middle"))
+        lines.append(label(left + width / 2, 292, ("(a) Preinstalled", "(b) On-demand install",
+                                                   "(c) Application traffic")[pane], "middle"))
+    lines.append("</g></svg>")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def bars(path, title, unit, labels, series):
@@ -43,7 +127,7 @@ def bars(path, title, unit, labels, series):
     path.write_text("\n".join(lines), encoding="utf8")
 
 
-def plot(root):
+def plot(root, figure6_pdf=False):
     out = root / "plots"
     out.mkdir(exist_ok=True)
     archive = root / "coverage/archive"
@@ -76,19 +160,19 @@ def plot(root):
     methods = [("uniform", "Common guard"), ("common_if_possible", "Feasible guard"),
                ("check_then_revert", "Checked fallback"), ("1", "One round"), ("2", "Two rounds"), ("protected", "Full synthesis")]
     kept = {(r["method"], r["cap"]): int(r["keep"]) for r in capacity}
-    bars(out / "rolling.svg", "Rolling placement at unit prices", "Stays among 5,389 renewals per arm",
+    bars(out / "rolling.svg", "Table V: rolling placement at unit prices", "Stays among 5,389 renewals per arm",
          [name for _, name in methods], [(label, [kept[key, cap] for key, _ in methods])
                                         for cap, label in (("0", "Uncapped"), ("16", "16 attempts per domain"))])
 
-    reports = run(root / "native/fc", "verify_results.py")
-    deadline = {(r["method"], r["cache"]): r["by_deadline"] for r in map(json.loads, reports.splitlines())}
-    names = ["ReQAC", "FC", "FC with record binding"]
-    bars(out / "qualification.svg", "Local qualification", "Eligible requests verified within one second out of 88",
-         ["On demand", "Preinstalled"], [(m, [deadline[m, c] for c in ("cold", "warm")]) for m in names])
+    qualification_figure(root, out / "qualification.svg")
+    if figure6_pdf:
+        run(root / "planning/plot-reproduction", "renewal_effects.py", str(out / "figure-6.pdf"))
     print(out)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="Directory created by reproduce.py --output")
-    plot(parser.parse_args().directory.resolve())
+    parser.add_argument("--figure6-pdf", action="store_true", help="also render Fig. 6 (requires ReportLab)")
+    args = parser.parse_args()
+    plot(args.directory.resolve(), args.figure6_pdf)

@@ -14,7 +14,7 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
-PACKAGES = ("coverage", "planning", "native", "fc_source")
+PACKAGES = ("coverage", "planning", "native", "fc_source", "supplemental", "native_extra")
 SOURCES = {
     "archive_scope.py": "archive",
     "selection.py": "experiments/r64-selection",
@@ -156,7 +156,8 @@ def main():
     if not __debug__:
         raise RuntimeError("Checks require Python assertions. Remove -O and PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("study", choices=("all", "coverage", "planning", "native", "edits", "unpack"),
+    parser.add_argument("study", choices=("all", "coverage", "planning", "native", "edits",
+                                          "supplemental", "unpack"),
                         default="all", nargs="?")
     parser.add_argument("--output", type=Path, help="Keep the extracted files in a new directory.")
     args = parser.parse_args()
@@ -186,6 +187,11 @@ def main():
                 else:
                     print(line)
             print("Table S5: archived credential summaries recalculated.")
+        if args.study in ("all", "supplemental"):
+            for name in ("supplemental", "native_extra"):
+                print(run(work / name, "verify.py"), end="", flush=True)
+        if args.study == "all":
+            print(run(ROOT, "check_tables.py", str(work)), end="", flush=True)
         print(f"Completed {args.study}.")
         if args.output:
             print(f"Outputs: {work}")
