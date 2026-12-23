@@ -14,7 +14,8 @@ from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parent
-PACKAGES = ("coverage", "planning", "native", "fc_source", "supplemental", "native_extra")
+PACKAGES = ("coverage", "planning", "native", "fc_source", "supplemental", "native_extra",
+            "table_controls")
 SOURCES = {
     "archive_scope.py": "archive",
     "selection.py": "experiments/r64-selection",
@@ -188,7 +189,7 @@ def main():
                     print(line)
             print("Table S5: archived credential summaries recalculated.")
         if args.study in ("all", "supplemental"):
-            for name in ("supplemental", "native_extra"):
+            for name in ("supplemental", "native_extra", "table_controls"):
                 print(run(work / name, "verify.py"), end="", flush=True)
         if args.study == "all":
             print(run(ROOT, "check_tables.py", str(work)), end="", flush=True)

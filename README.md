@@ -13,7 +13,7 @@ python -B reproduce.py all --output results
 python -B plot_results.py results
 ```
 
-The first command verifies the archive digests, prepares the sources and inputs, and checks the main and supplementary tables. Omit `--output results` to use a temporary directory. The second command writes `archive.svg` (Fig. 3), `admissions.svg` (Fig. 4a), `synthesis.svg` (Fig. 5a), `rolling.svg` (Table V), and `qualification.svg` (all three panels of Fig. 7) to `results/plots/`. These plots reproduce the indicated comparisons in a simplified layout.
+The first command verifies the archive digests, prepares the sources and inputs, and checks the main and supplementary tables and the separate table-budget and Passport comparisons. Omit `--output results` to use a temporary directory. The second command writes `archive.svg` (Fig. 3 counts), `admissions.svg` (Fig. 4a), `synthesis.svg` (queue and Horn medians in Fig. 5a), `rolling.svg` (Table V), and `qualification.svg` (all three panels of Fig. 7) to `results/plots/`. These plots reproduce the indicated comparisons in a simplified layout.
 
 For the Fig. 6 three-panel PDF, install ReportLab and use `python -B plot_results.py results --figure6-pdf`. The regular SVG plots use the standard library. Fig. 4b–c and Fig. 5b–c have separate data and commands in `results/planning/README.md`.
 
@@ -23,7 +23,7 @@ For the Fig. 6 three-panel PDF, install ReportLab and use `python -B plot_result
 | `python -B reproduce.py edits` | Eligible profile edits on primary and held-out schedules with one- and two-fact controls |
 | `python -B reproduce.py planning` | Fixed-branch selection, recorded solver and time-budget comparisons, and rolling replay on 198 trajectories |
 | `python -B reproduce.py native` | Workload regeneration and verification of the archived qualification, installation, delivery, signed-table and Groth16 observations |
-| `python -B reproduce.py supplemental` | Checks for the fixed-history, edited-list, screened-menu and FC queue controls |
+| `python -B reproduce.py supplemental` | Checks for the fixed-history, edited-list, screened-menu, FC queue, table-budget and Passport comparisons |
 | `python -B check_tables.py results` | Check Tables I–V and S1–S5 in a completed `all` output directory |
 | `python -B reproduce.py unpack --output inputs` | Prepare the source trees and data for individual experiments |
 
@@ -40,6 +40,9 @@ For the Fig. 6 three-panel PDF, install ReportLab and use `python -B plot_result
 | Retention · Tables III–IV | With retention prioritized, ReQAC and checked fallback keep 481 and 441 of 1,604 eligible observations, respectively. Both use 2,283 operations. Conditions with an empty candidate approval set account for 34 of the 40 additional stays. | [Placement accounting](placement.py) and the request, routing and edit experiments in `coverage.zip` |
 | Rolling service · Fig. 6 and Table V | With cost prioritized and 16 attempts per domain, full synthesis keeps 2,573 renewals and checked fallback keeps 2,488 out of 5,389 per arm. Two checked rounds also keep 2,573. | [Planner](planner.py) and the trajectories, matched controls and bootstrap scripts in `planning.zip` |
 | Qualification and delivery · Fig. 7 and Tables S4–S5 | In the archived runs, ReQAC qualifies all 88 eligible requests within the shared one-second deadlines in both modes. Functional Credentials qualifies 61 with preinstallation and 57 on demand. The record-bound variant qualifies 57 and 47, respectively. | [Grant registry](AtomicGrantRegistry.sol), `native.zip`, `fc_source.zip`, `native_extra.zip` and the reduced delivery records in `coverage.zip` |
+| Signed-table capacity · Supplement V-D | The exact 32-row table covers 39/64 of eligible pairs in its least-covered broad menu. The full 64-row table covers every eligible pair. | `table_controls.zip` |
+| SATURATE · Supplement V-D | In a separate common-partition experiment at budgets of 4–16 rows, SATURATE matches the optimum at 25 of 33 matched points and falls short by at most 2.18 percentage points. | `table_controls.zip` |
+| GA4GH Passport · Supplement V-D | The basic Visa configuration leaves 16 of 17 synthetic cases unresolved. Adding review and location Visas leaves six unresolved. | `table_controls.zip` |
 
 The 768 conditions cross 192 synthetic schedules with two histories and two disclosure views. Another 64 schedules use separate seeds from the same generator. Public policy examples inform the synthetic workloads. The repository contains no individual research subject records.
 
@@ -47,8 +50,9 @@ The 768 conditions cross 192 synthetic schedules with two histories and two disc
 
 Historical directory numbers in the bundles identify experiments. Use the table above for the current figure and table numbers. The runner checks the root planner, selector, solver and contract against their packaged copies. It stages the remaining root modules directly into the coverage study.
 
-- **Planning.** After extraction, see `planning/README.md` for individual commands, the paired intervals, fresh timing runs and optional dependencies including NumPy, Python-SAT and Z3. See `supplemental/README.md` for the supplemental Boolean controls.
+- **Planning.** After extraction, see `planning/README.md` for individual commands, the paired intervals, fresh timing runs and optional dependencies including NumPy, Python-SAT and Z3. Run the selector from `planning/experiments/joint/` when using RC2 so it can load the solver helper. See `supplemental/README.md` for the supplemental Boolean controls.
 - **Qualification and grants.** See `native/README.md` for the Rust M8 crate, reference Solidity contract, local Py-EVM adapter and a SQLite grant and decryption example. With Python's `cryptography` package installed, run `python -B results/native/event_registry/grant_receipt.py` for the local example. It generates disposable keys.
 - **Functional Credentials.** See `fc_source/README.md` for the pairing backend, workload builder and measurement drivers. Fresh measurements require a Linux toolchain and separately obtained dependencies. Keep the extracted `native` and `fc_source` directories side by side. See `native_extra/README.md` for the single-core FC queue control and local installation measurements.
+- **Signed tables and Passports.** See `table_controls/README.md` for the separate workloads, offline checks and Node.js replay commands.
 
-The default run recomputes deterministic outcomes and checks the recorded measurements. Runtime and one-second deadline counts can vary when benchmarks are remeasured. Qualification, installation and delivery use separate clocks. The chain prototype uses Py-EVM locally. Table S5 includes normalized per-request observations and recalculation code for all five methods. Fresh measurement drivers for the four external controls in that table are outside this public artifact. The manuscript's separate R120 experiment archive contains additional experiment records, code and timing logs.
+The default run recomputes deterministic outcomes and checks the recorded measurements. Runtime and one-second deadline counts can vary when benchmarks are remeasured. Qualification, installation and delivery use separate clocks. The chain prototype uses Py-EVM locally. The [Table S5 guide](TABLE-S5.md) specifies how to recalculate the normalized per-request observations and lists the implementations used to collect them. The manuscript's separate `ReQAC-TSC-R129-Experiments.zip` includes additional experiment records, code and timing logs.

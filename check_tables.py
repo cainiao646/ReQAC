@@ -220,9 +220,13 @@ def remaining_tables(root, exp, routing):
     import credential_table
     controls = credential_table.table()
     print("S5", controls)
-    assert sorted((d["ms"],d["facts"]) for d in controls.values()) == [
-        ([.083,.079,.155],[8,8,8]),([6.10,5.48,7.23],[6.5,2,8]),([53.11,51.05,57.66],[0,0,0]),
-        ([59.54,54.52,66.86],[0,0,0]),([227.50,212.59,251.20],[2.5,1,6])]
+    assert controls == {
+        "ReQAC": {"ms": [53.11, 51.05, 57.66], "facts": [0, 0, 0]},
+        "Coconut": {"ms": [6.10, 5.48, 7.23], "facts": [6.5, 2, 8]},
+        "BBS": {"ms": [227.50, 212.59, 251.20], "facts": [2.5, 1, 6]},
+        "zk-creds": {"ms": [59.54, 54.52, 66.86], "facts": [0, 0, 0]},
+        "Macaroons": {"ms": [0.083, 0.079, 0.155], "facts": [8, 8, 8]},
+    }
 
 
 def main():
