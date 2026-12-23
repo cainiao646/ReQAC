@@ -1,0 +1,30 @@
+{
+  "rolling": {
+    "per_update_min": -12,
+    "per_update_max": 91,
+    "fixed_menu_min": 7,
+    "fixed_menu_max": 70
+  },
+  "priority": {
+    "min": 33,
+    "max": 48
+  },
+  "active_rule_extrema": {
+    "worst": -2,
+    "best": 103
+  },
+  "objectives": {
+    "fresh": {
+      "conditions": 768,
+      "original_retained": 2962,
+      "lexicographic_retained": 2964,
+      "max_retained": 2965
+    },
+    "holdout": {
+      "conditions": 256,
+      "original_retained": 997,
+      "lexicographic_retained": 997,
+      "max_retained": 997
+    }
+  }
+}

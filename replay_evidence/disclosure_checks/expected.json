@@ -1,0 +1,70 @@
+{
+  "protection": {
+    "conditions": 768,
+    "eligible": 1604,
+    "best": 3784,
+    "U_meets": 767,
+    "U_vs_F_gain": 59,
+    "U_vs_F_displaced": 6,
+    "U_loses_old_slot": 12,
+    "base_eligible_admitted": 575,
+    "base_eligible_kept": 524,
+    "F_eligible_kept": 579,
+    "U_eligible_kept": 632,
+    "within_one_eligible_kept": 665,
+    "issued_eligible_kept": 652,
+    "U_lost_base": 0,
+    "within_one_lost_base": 33,
+    "issued_lost_base": 63
+  },
+  "continuations": {
+    "counts": {
+      "all": {
+        "review_changes": 315,
+        "change_rule_pairs": 1260,
+        "eligible": 472,
+        "two_round_stays": 50,
+        "full_stays": 128
+      },
+      "one_fact": {
+        "review_changes": 30,
+        "change_rule_pairs": 120,
+        "eligible": 47,
+        "two_round_stays": 7,
+        "full_stays": 12
+      }
+    },
+    "single_fact_witnesses": [
+      {
+        "holder": 2,
+        "before": "ABCE",
+        "after": "ACE",
+        "eligible_rules": [
+          "C"
+        ]
+      },
+      {
+        "holder": 4,
+        "before": "DF",
+        "after": "ADF",
+        "eligible_rules": [
+          "D",
+          "AF"
+        ]
+      },
+      {
+        "holder": 4,
+        "before": "DF",
+        "after": "CDF",
+        "eligible_rules": [
+          "D",
+          "C"
+        ]
+      }
+    ],
+    "coverage": [
+      68,
+      126
+    ]
+  }
+}

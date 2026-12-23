@@ -1,0 +1,9 @@
+fixture,epoch,holder,before,after
+all,1,0,62,47
+all,1,1,62,31
+all,1,2,12,5
+edge,1,2,12,5
+u,1,0,62,47
+u-then-v,1,0,62,47
+u-then-v,2,1,62,31
+v,1,1,62,31

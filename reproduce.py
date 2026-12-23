@@ -191,6 +191,11 @@ def main():
         if args.study in ("all", "supplemental"):
             for name in ("supplemental", "native_extra", "table_controls"):
                 print(run(work / name, "verify.py"), end="", flush=True)
+            print(run(ROOT / "replay_evidence", "verify.py"), end="", flush=True)
+            print(run(ROOT / "replay_evidence/recorded_controls", "verify.py",
+                      "--root", str(work)), end="", flush=True)
+            print(run(ROOT / "replay_evidence/disclosure_checks", "verify.py",
+                      "--root", str(work)), end="", flush=True)
         if args.study == "all":
             print(run(ROOT, "check_tables.py", str(work)), end="", flush=True)
         print(f"Completed {args.study}.")

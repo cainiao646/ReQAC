@@ -1,0 +1,86 @@
+[
+  {
+    "source": "GitHub",
+    "backend": "sqlite",
+    "view": "local",
+    "decisions": {
+      "designated": {
+        "current": true,
+        "endpoints": true,
+        "full": true
+      },
+      "alternate": {
+        "current": true,
+        "endpoints": true,
+        "full": false
+      }
+    },
+    "state_unchanged": true,
+    "registry_absent": true,
+    "qualified": true,
+    "decrypted": true
+  },
+  {
+    "source": "BigQuery",
+    "backend": "sqlite",
+    "view": "count",
+    "decisions": {
+      "designated": {
+        "current": true,
+        "endpoints": true,
+        "full": true
+      },
+      "alternate": {
+        "current": true,
+        "endpoints": false,
+        "full": false
+      }
+    },
+    "state_unchanged": true,
+    "registry_absent": true,
+    "qualified": true,
+    "decrypted": true
+  },
+  {
+    "source": "GitHub",
+    "backend": "py_evm",
+    "view": "local",
+    "decisions": {
+      "designated": {
+        "current": true,
+        "endpoints": true,
+        "full": true
+      },
+      "alternate": {
+        "current": true,
+        "endpoints": true,
+        "full": false
+      }
+    },
+    "state_unchanged": true,
+    "registry_absent": true,
+    "qualified": true,
+    "decrypted": true
+  },
+  {
+    "source": "BigQuery",
+    "backend": "py_evm",
+    "view": "count",
+    "decisions": {
+      "designated": {
+        "current": true,
+        "endpoints": true,
+        "full": true
+      },
+      "alternate": {
+        "current": true,
+        "endpoints": false,
+        "full": false
+      }
+    },
+    "state_unchanged": true,
+    "registry_absent": true,
+    "qualified": true,
+    "decrypted": true
+  }
+]
