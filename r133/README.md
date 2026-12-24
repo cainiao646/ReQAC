@@ -16,7 +16,7 @@ The checker verifies the file digests and uses the pinned copies of `coverage.zi
 | Table III, local activation and read-back | [Eighth-arrival comparison](holdout-20ms/) and [installation-budget comparison](holdout-prefix-20ms/). Each folder contains the SQLite and local Py-EVM measurements and platform metadata. |
 | Table IV, fixed-list retention | [Counts grouped by schedule](fixed_list_by_schedule.csv) |
 | Fig. 5(a), matched synthesis runs | [Timings and comparisons at each candidate count](solver_matched_medians.csv) |
-| Supplement V-C, installation budget projection | [Timing budgets](training_p95.csv) and [crossed schedule and duration results](paired_sensitivity.csv) |
+| Supplement II-C, installation budget projection | [Timing budgets](training_p95.csv) and [crossed schedule and duration results](paired_sensitivity.csv) |
 | Supplement Table S6, eligible profile edits | Existing inputs in `coverage.zip`. The root checker recomputes the table. |
 
 ## What was timed

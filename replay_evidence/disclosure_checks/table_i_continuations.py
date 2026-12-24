@@ -1,4 +1,4 @@
-"""Reproduce the five-holder continuation in Supplementary Section V-A by enumerating Boolean reviews."""
+"""Reproduce the five-holder continuation in Supplementary Section II-A by enumerating Boolean reviews."""
 import json
 from itertools import combinations, product
 

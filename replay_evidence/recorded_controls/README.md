@@ -3,7 +3,7 @@
 | Files | Check |
 | --- | --- |
 | `archive-outcomes.json` | Confirm the outcomes of the four local observations behind the two archive cases in Fig. 3. |
-| `rotation-outcomes.csv` | Recount eligible and timely requests across the 72 rotations in Supplementary Section V-C. Times are elapsed nanoseconds. |
+| `rotation-outcomes.csv` | Recount eligible and timely requests across the 72 rotations in Supplementary Section II-C. Times are elapsed nanoseconds. |
 | `confirmation-fixture.json` | Recompute the one- and two-confirmer admission counts for all 720 orders of the six relevant holders. |
 | `changed-profiles.csv` | Join the eight synthetic profile changes to the delivery observations in the extracted `native_extra` directory. |
 | `presentation-outcomes.csv` | Verify the accepted and rejected outcomes by presentation type for ReQAC and zk-creds. |
