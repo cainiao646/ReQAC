@@ -1,4 +1,4 @@
-"""Offline verification of the R133 local measurements and tabulations."""
+"""Verify recorded policy-update experiments and recompute their summaries."""
 import csv, json, hashlib, shutil, subprocess, sys, uuid
 from pathlib import Path
 if not __debug__:

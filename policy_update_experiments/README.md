@@ -1,9 +1,9 @@
-# R133 experiment records
+# Policy-update experiment records
 
 Run the offline checks from the repository root with CPython 3.12 and assertions enabled. Choose a new output directory.
 
 ```sh
-python -B r133/verify_r133.py . r133-results
+python -B policy_update_experiments/verify_policy_updates.py . policy-update-results
 ```
 
 The checker verifies the file digests and uses the pinned copies of `coverage.zip`, `planning.zip` and `native.zip` in this repository. It recomputes the decision and retention tables, checks the activation timestamps and choices against the held-out schedules, and reproduces the budget projection. It saves recomputed outputs in the directory you specify.
